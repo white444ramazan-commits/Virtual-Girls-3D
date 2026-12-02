@@ -26,3 +26,8 @@ The APK is uploaded as the VirtualGirls3D-Android-APK workflow artifact.
 4. Add character save slots and optional online features.
 
 All characters are fictional adults. Clothing changes are a customization feature; the project does not include explicit sexual content.
+
+
+## Android build pipeline
+
+The repository builds a debug ARM64 APK with GitHub Actions using the official Godot 4.4.1 Android export templates.
