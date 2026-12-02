@@ -37,7 +37,10 @@ func _physics_process(delta: float) -> void:
 	else:
 		actor.velocity.x = move_toward(actor.velocity.x, 0.0, MOVE_SPEED * 5.0 * delta)
 		actor.velocity.z = move_toward(actor.velocity.z, 0.0, MOVE_SPEED * 5.0 * delta)
-	actor.velocity.y -= 18.0 * delta
+	if actor.is_on_floor():
+		actor.velocity.y = -0.1
+	else:
+		actor.velocity.y -= 18.0 * delta
 	actor.move_and_slide()
 
 	if wave_time > 0.0:
@@ -80,6 +83,16 @@ func _box(parent: Node3D, label: String, size: Vector3, pos: Vector3, material: 
 	instance.position = pos
 	instance.material_override = material
 	parent.add_child(instance)
+	if parent == self:
+		var static_body := StaticBody3D.new()
+		static_body.name = label + " Collider"
+		static_body.position = pos
+		var collision := CollisionShape3D.new()
+		var shape := BoxShape3D.new()
+		shape.size = size
+		collision.shape = shape
+		static_body.add_child(collision)
+		add_child(static_body)
 	return instance
 
 func _build_villa() -> void:
